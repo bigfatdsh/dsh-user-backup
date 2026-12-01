@@ -12,10 +12,10 @@ DeepSeek Harness 桌面版（desktop profile）当前全部插件的可还原快
 | # | 插件 | 版本 | 来源 | 作用 |
 |---|---|---|---|---|
 | 1 | dsh-whale-widget | 0.4.2 | npm | 右下角余额/用量小鲸鱼挂件 |
-| 2 | dsh-orb | 0.2.1 | npm | 桌面悬浮球 + Computer Use 预设 + 后台 code_agent |
+| 2 | dsh-orb | 0.3.1 | npm | 桌面悬浮球 + Computer Use 预设 + 后台 code_agent |
 | 3 | dsh-univer-office | 0.5.1 | npm | Univer 文档/表格/幻灯片工具与实时预览 |
 | 4 | dsh-session-cost | 1.1.0 | 仓库内 | 本轮/本会话花费、缓存命中、峰谷价 |
-| 5 | dsh-tool-token-optimizer | 1.0.16 | 仓库内 | 工具结果落盘前压缩（默认 1600 字符内联预算） |
+| 5 | dsh-tool-token-optimizer | 1.1.0 | 仓库内 | 工具结果落盘前压缩（默认 1600 字符内联预算） |
 | 6 | dsh-exec-optimizer | 1.1.0 | 仓库内 | 执行优化：并行/重试/截断/按需加载/防复读 |
 | 7 | dsh-computer-use-turbo | 1.0.0 | 仓库内 | Computer Use 会话加速：截图去重、压缩策略段 |
 | 8 | dsh-optimizer | 4.8.0 | 仓库内 | 推理等级 auto、精简化输出、花费预警面板 |
