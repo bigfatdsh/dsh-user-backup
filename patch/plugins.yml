@@ -6,7 +6,7 @@
   config:
     provider: deepseek-account
     model: deepseek-flash
-    reasoningEffort: high
+    reasoningEffort: max
 - id: ui-settings-account
   name: "@deepseek-ai/dsh-client-ui-settings-account"
   config:
@@ -105,3 +105,8 @@
         - TIMEOUT
         - TRANSPORT
         - MALFORMED_RESPONSE
+- id: univer
+  name: dsh-univer-office
+  config:
+    browserExecutablePath: "/Users/yangletian/.dsh/tools/chrome/chrome-mac-arm64/Go\
+      ogle Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
