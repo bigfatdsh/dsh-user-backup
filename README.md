@@ -1,43 +1,42 @@
 # 用户备份
 
-DeepSeek Harness 桌面版（desktop profile）当前全部插件的可还原快照：**25 个插件（18 个仓库内 + 7 个 npm）+ 4 个内置 bundle + 插件相关的 profile override（共 25 个非内置 bundle）**。装回这套配置只需一条命令；以后说「安装 GitHub 上的用户备份」，按本文件操作即可。
+DeepSeek Harness 桌面版（desktop profile）**当前启用插件**的可还原快照：**16 个插件（11 个仓库内 + 4 个 npm + 1 个 npm 底座加 fork 覆盖）+ 5 个内置 bundle**。装回这套配置只需一条命令；以后说「安装 GitHub 上的用户备份」，按本文件操作即可。
 
-- 快照时间：2026-12-01 18:25（UTC+8）
-- DSH 版本：0.2.2-rc.5 · macOS arm64 · Node 24
-- 备份时状态：25 个插件全部由当前 desktop profile 装载；bili-scroll 的 `bili_*` 工具已在会话里可用；2 个内置实验性插件已开启；大肥鱼（微信/QQ）链路完整；dsh-context 已生效（Context 标签页 / `/context`）；桌宠已接上「哔哔啵啵」语音（bibo/fish，voiceEnabled/voiceWhisperEnabled 已开）
-- 本版变更：**dsh-wpac 0.9.0 → 0.10.0**（新增文字类/文件类「语言模式（实验性）：ELI5」——开头询问是否启用，启用后按白话但事实不丢写，文件类与结构确认同流程；按需加载参考文件）；另含此前 profile 重试策略修复（MALFORMED_RESPONSE 自动重试）；重打 `plugins.tar.gz`
+- 快照时间：2026-12-13 18:44（UTC+8）
+- DSH 版本：0.3.0-rc.1 · macOS arm64 · Node 24.22.3
+- 本版变更：对齐 desktop profile 的 16 个启用插件。`@alanzhao/dsh-memory-lite` 0.4.1→**2.1.0**、`@local/dsh-task-progress` 0.3.1→**0.4.1**、`dsh-context` 0.87.0→**0.94.0**、`dsh-pet` 0.4.9→**0.4.14**、`dsh-univer-office` 0.6.2→**0.7.0-dsh030.1**（清单级 fork）；新增 `dsh-custom-skill` 0.2.1。移除了已停用或已卸载的 `dsh-fish`、`dsh-fish-memory`、`dsh-wechat-media`、`dsh-wechat-media-turbo`、`dsh-yishi-whale`、`dsh-wpac`、`dsh-bili-scroll`、`dsh-sd-bridge-mac`、`dsh-sd-turbo`、`dsh-optimizer`、`dshmarket`。
 
 ## 包含的插件
 
 | # | 插件 | 版本 | 来源 | 作用 |
 |---|---|---|---|---|
-| 1 | dsh-whale-widget | 0.4.2 | npm | 右下角余额/用量小鲸鱼挂件 |
-| 2 | dsh-orb | 0.3.1 | npm | 桌面悬浮球 + Computer Use 预设 + 后台 code_agent |
-| 3 | dsh-univer-office | 0.5.1 | npm | Univer 文档/表格/幻灯片工具与实时预览 |
-| 4 | dsh-session-cost | 1.1.0 | 仓库内 | 本轮/本会话花费、缓存命中、峰谷价 |
-| 5 | dsh-tool-token-optimizer | 1.1.0 | 仓库内 | 工具结果落盘前压缩（默认 1600 字符内联预算） |
-| 6 | dsh-exec-optimizer | 1.1.0 | 仓库内 | 执行优化：并行/重试/截断/按需加载/防复读 |
-| 7 | dsh-computer-use-turbo | 1.0.0 | 仓库内 | Computer Use 会话加速：截图去重、压缩策略段 |
-| 8 | dsh-optimizer | 4.8.0 | 仓库内 | 推理等级 auto、精简化输出、花费预警面板 |
-| 9 | dsh-univer-turbo | 1.0.10 | 仓库内 | Univer 调用提速降耗：单门面工具 + 结果压缩 + 批量 |
-| 10 | dsh-wechat-media | 1.6.3 | 仓库内 | 微信桥：iLink 扫码登录、收发文本/文件/语音，每个联系人一个会话 |
-| 11 | dsh-wechat-media-turbo | 0.1.0 | 仓库内 | 微信精简 preset（鲸鱼娘·大肥鱼）：精简工具集与短回复 |
-| 12 | dsh-sd-bridge-mac | 1.0.0 | 仓库内 | SD 生图桥（macOS 原生）：A1111/Forge 文生图/图生图/蒙版重绘/模型清单/服务管理 |
-| 13 | dsh-sd-turbo | 1.0.0 | 仓库内 | SD 加速层：结果缓存、并发合并、串行队列、自动档位（8 步 / LCM 4 步）、重试 |
-| 14 | dsh-bili-scroll | 2.5.2 | npm | 每天刷一轮 B 站：读字幕挑值得的、写日报、值得的 @ 你 |
-| 15 | dsh-plugin-fast | 1.0.0 | 仓库内 | 装插件的快车道：一次调用完成安装、登记与体检 |
-| 16 | @alanzhao/dsh-memory-lite | 0.4.1-adapted.1 | 仓库内 | 轻量记忆：Markdown 记忆文件 + 目录索引（L0 上限 800 token） |
-| 17 | dsh-yishi-whale | 0.4.26-whale.1 | 仓库内 | 忆时适配版：跨会话增量记忆，只挂进 whale-lean 预设 |
-| 18 | dshmarket | 1.75.0 | npm | 可视化插件市场：浏览、搜索、一键装 |
-| 19 | dsh-pet | 0.4.9 | npm | 桌面宠物：动画、余额气泡、碎碎念 |
-| 20 | dsh-fish | 0.6.1 | 仓库内 | 大肥鱼本体：身份段、唤醒与成长账本、B站、桌面与记忆工具（含本地补丁） |
-| 21 | dsh-fish-memory | 0.1.0 | 仓库内 | 记忆库：微信/QQ/房间共享、随时间自然遗忘、聊天进她的账本、历史回填 |
-| 22 | dsh-wpac | 0.10.0 | 仓库内 | WPAC agent 预设：W/P/A/C 四要素先补全再交付，缺项带选项追问（作者姜涛） |
-| 23 | dsh-cookie-guard | 1.0.0 | 仓库内 | 清理登录 Cookie 累积，修复请求头超过 16KB 后 Web UI 永久打不开 |
-| 24 | dsh-context | 0.87.0 | npm | 上下文洞察：Context 标签页、`/context` 命令、上下文/Fleet 看板 |
-| 25 | dsh-pet-bibo-voice | 0.1.1 | 仓库内 | 桌宠语音：对话/碎碎念/带文字表情本地合成哔哔啵啵声（fish/lumo，含睡眠静音） |
+| 1 | `dsh-whale-widget` | 0.4.2 | npm | DeepSeek 余额/用量小鲸鱼挂件，右下角可点开 |
+| 2 | `dsh-orb` | 0.3.3 | npm | 桌面悬浮球 + Computer Use 预设 + 后台 code_agent |
+| 3 | `dsh-univer-office` | 0.7.0（实现 0.7.0-dsh030.1） | npm + fork | Univer 文档/表格/幻灯片工具与实时预览（本机为清单级 fork：底座 0.7.0 + 覆盖清单，见 patch/univer-office.package.json） |
+| 4 | `dsh-session-cost` | 1.1.0 | 仓库内 | 本轮/本会话花费、缓存命中与峰谷价 |
+| 5 | `dsh-tool-token-optimizer` | 1.1.0 | 仓库内 | 工具结果落盘前压缩（内联预算 2000 字符，溢出落盘可恢复） |
+| 6 | `dsh-exec-optimizer` | 1.1.0 | 仓库内 | 执行优化：并行/重试/截断/按需加载/防复读 |
+| 7 | `dsh-computer-use-turbo` | 1.0.0 | 仓库内 | Computer Use 会话加速：截图去重、压缩策略段 |
+| 8 | `dsh-univer-turbo` | 1.2.2 | 仓库内 | Univer 调用提速降耗：单门面工具 + 结果压缩 + 批量 |
+| 9 | `dsh-plugin-fast` | 1.0.0 | 仓库内 | 装插件的快车道：一次调用完成安装、登记与体检 |
+| 10 | `@alanzhao/dsh-memory-lite` | 2.1.0 | 仓库内 | 轻量记忆：Markdown 文件记忆 + 目录索引（按 peer 隔离） |
+| 11 | `dsh-pet` | 0.4.14 | npm | 桌面宠物：动画、余额气泡、碎碎念 |
+| 12 | `dsh-cookie-guard` | 1.0.0 | 仓库内 | 清理 DSH 登录 Cookie 累积，修复请求头超过 16KB 后 Web UI 永久打不开 |
+| 13 | `dsh-context` | 0.94.0 | npm | 上下文洞察：会话 Context 标签页、/context 命令、上下文与 Fleet 看板 |
+| 14 | `dsh-pet-bibo-voice` | 0.1.1 | 仓库内 | dsh-pet 附属语音插件：对话/碎碎念/带文字表情本地合成哔哔啵啵声 |
+| 15 | `@local/dsh-task-progress` | 0.4.1 | 仓库内 | 输入框上方的单次请求完成度进度条 |
+| 16 | `dsh-custom-skill` | 0.2.1 | 仓库内 | 自定义 Skill：设置里写规矩，按模型/深度/工作区/预设/关键词限定生效范围 |
 
-npm 的七个包按**精确版本**从 registry 安装；其余 18 个在 `plugins.tar.gz` 里，解包后以 `link:` 方式装进 profile。
+npm 的四个包按**精确版本**从 registry 安装；其余 11 个在 `plugins.tar.gz` 里，解包后以 `link:` 方式装进 profile。
+
+## fork：dsh-univer-office
+
+本机跑的不是原版 0.7.0，而是一个**清单级 fork**：上游 0.7.0 的 8 个 peer 区间只写到 `^0.2.2-rc.1`，在 DSH 0.3.0-rc.1 上会被判 `incompatible-version`，14 个 `univer_*` 工具和预览面板全都不加载。
+
+- 底座：`dsh-univer-office@0.7.0`（npm，安装器先装它，生产依赖随之装好）
+- 覆盖清单：`patch/univer-office.package.json`，安装器装完底座后把它覆盖到 `node_modules/dsh-univer-office/package.json`
+- 只改声明：`version`、`engines.dsh`、8 个 peer 区间，**包内代码零改动**
+- 该清单还删掉了 207 项 `devDependencies`——其中 `@univerkit/unit-comparison-viewer@1.0.0-rc.3` 在公开 registry 查无此包（404），而 `lib/` 里并没有引用它
 
 ## 怎么同步这份备份
 
@@ -49,83 +48,59 @@ node sync.mjs             # 重打 plugins.tar.gz、刷新 patch/settings、回�
 node publish.mjs          # 推到 GitHub（本机 github.com 直连不通，走 api.github.com）
 ```
 
-`sync.mjs` 按 `BACKUP.json` 里 `source: vendored` 的条目，从 `~/.dsh/profiles/desktop/node_modules`
-复制**当前实现**（跟随 `link:`，所以拿到的是工作区里带本地补丁的版本）；新插件在脚本的
-`EXTRA` 里登记一次即可。`publish.mjs` 只推有变化的文件（按 git blob 比对），每文件一个提交。
+`sync.mjs` 按 `BACKUP.json` 里 `source: vendored` 的条目，从 `~/.dsh/profiles/desktop/node_modules` 复制**当前实现**（跟随 `link:`，拿到的是工作区里带本地补丁的版本），并导出 fork 行的覆盖清单。`publish.mjs` 只推有变化的文件（按 git blob 比对），每文件一个提交；token 从 macOS 钥匙串取。
+
+> 本机没有系统 node，跑脚本前把 Harness 自带的 node 加进 PATH：
+> `export PATH="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin:$PATH"`
 
 ## 内置实验性插件
 
-这三个是 DSH 自带、只是被打开的 bundle，安装器只把它们写进 `dsh.profile.bundles`：
+两个 DSH 自带、只是被打开的 bundle，安装器只把它们写进 `dsh.profile.bundles`：
 
-- `@deepseek-ai/dsh-experimental-auto-review` — 自动授权审查
-- `@deepseek-ai/dsh-experimental-session-search` — 让 Agent 搜索/读取旧会话
-- `@deepseek-ai/dsh-experimental-plugin-market-bundle` — 自定义插件市场与 Discover
+- `@deepseek-ai/dsh-experimental-session-search` — 会话检索
+- `@deepseek-ai/dsh-experimental-session-titles-bundle` — 会话标题
 
 ## 安装
 
-前提：已装 DeepSeek Harness，并至少启动过一次（`~/.dsh/profiles/desktop` 已存在）。
-
 ```bash
-git clone https://github.com/bigfatdsh/dsh-user-backup.git
-cd dsh-user-backup
-node install.mjs
+node install.mjs              # 装到 ~/.dsh/profiles/desktop
+node install.mjs --dry-run    # 只打印将执行的命令
+node install.mjs --no-settings  # 不恢复插件设置快照
 ```
-
-然后**完全退出并重启 DeepSeek Harness**。
-
-- 仓库是**公开**的，不需要登录即可浏览；`git clone` 或直接下 ZIP 都行。本机 `github.com` 直连不通时，用 API 下载：`GET https://api.github.com/repos/bigfatdsh/dsh-user-backup/tarball`（公开仓库不需要 token）。
-- 安装脚本要写 `~/.dsh`。**不要在本仓库里用 DSH 的沙箱 shell 跑**（沙箱只允许写工作区，会报 EPERM）；请在「终端」里跑，或让 DSH 以完整文件权限执行。
-- 只想看会执行什么、不改文件：`node install.mjs --dry-run`。
 
 ### 脚本做了什么
 
-1. 解包 `plugins.tar.gz`（如果 `plugins/` 不存在）。
-2. 用 DSH 自带 pnpm 执行 `dsh plugin --profile desktop add`，一次装 25 个包。
-3. 把 25 个 bundle 写进 `package.json` 的 `dsh.profile.bundles`（顺序与备份一致；已有的其它 bundle 会保留）。
-4. 合并 `compatibility.json` 里的插件版本豁免（`dsh-bili-scroll@2.2.0`、`dsh-plugin-fast@1.0.0` 在当前 DSH 版本上需要它，否则会被跳过；文件里还留着 `dsh-oil-ui@0.4.0` 的旧条目，插件已不在备份里，留着无害）。
-5. 把 `patch/plugins.yml` 里目标 profile 还没有的 override 追加到 `cordis.patch.yml`（当前是 `univer` 的 `autoOpenLivePreview: false`、`memory-lite` 的索引与抽取配置、`bili-scroll` 的刷视频配置）。
-6. 只补**缺失**的插件设置：`optimizer.json`、`exec-optimizer.json`、`orb-avatar.json`（已有文件不覆盖；`--no-settings` 可关闭）。
-7. 动手前把现有 `package.json` / `cordis.patch.yml` 备份到 `~/.dsh/profiles/desktop/.user-backup-<时间>/`。
+1. 解包 `plugins.tar.gz` 到仓库内的 `plugins/`；
+2. 用 DSH 自带的 CLI 执行一次 `dsh plugin --profile desktop add …`：npm 包按版本、仓库内插件按 `link:`；
+3. 套用 fork 覆盖清单（见上）；
+4. 把清单里的插件按顺序写进 profile 的 `dsh.profile.bundles`（内置 bundle 在前）；
+5. 补回 `settings/` 里的四份设置（optimizer / exec-optimizer / orb-avatar / compatibility，已有文件不覆盖）；
+6. 把 `patch/plugins.yml` 里还没有的 override 追加到 profile 的 `cordis.patch.yml` 末尾。
+
+安装前会把现有 profile 清单备份到 `~/.dsh/profiles/desktop/.user-backup-<时间戳>/`。
 
 ### 没有包含什么
 
-- SD 模型本体（AWPainting 等，按需自己放；插件只带桥）。
-- **微信登录态**：`~/.dsh/dsh-wechat-media/` 里的账号、好友、日志（含凭据）故意不备份；恢复后要在微信桥里重新扫码登录。
-- **B 站登录态**：`~/.dsh/bili-duty/` 里的 `bili_credential.json`、扫码图、已刷记录不备份；恢复后跑 `bili_login_start` 重新扫码。
-- **记忆库**：`~/.agent-memory/` 里 memory-lite / 忆时攒下的记忆文件是运行数据，不在备份里（恢复后从空记忆开始）。
-- 会话、附件、插件运行缓存（Univer Gateway、orb 的 Electron runtime、SD 模型等按需自动准备）。
-- 用户层 `cordis.patch.yml` 的界面偏好（transcriptView、默认模型、开发者工具开关）——备份只带插件相关的 override。
+- A1111 / SD 模型、微信桥、B 站、SD 等**未启用**的插件——本备份只收当前启用的 16 个；
+- provider 路由与密钥（`llm-pi-ai`、`bailian` 等）不在备份里，它们属于机器本地配置；`patch/plugins.yml` 只带插件选项行；
+- `node_modules`：仓库内插件以 `link:` 装，依赖由 pnpm 现场解析。
 
 ### 怎么确认装好了
 
-重启后打开「插件 → 已安装插件」：应有 25 个插件，逐个点进去组件状态为「运行中」（dsh-orb 是 4 个组件全绿）；「实验性插件」里自动授权审查、会话搜索、插件市场三项应开启。
-
-功能上可快速看：
-
-- 输入框下有钱数（session-cost）、右下角有鲸鱼挂件（whale）；
-- 工具列表里有 `sd_draw`、`sd_img2img`、`sd_inpaint`、`sd_models`、`sd_status`、`sd_turbo_status`、单个 `univer` 门面工具（univer-turbo 接管了 14 个 `univer_*`）、`wechat_status`、`bili_run`/`bili_search`/`bili_subtitle`/`bili_comments`/`bili_cover`；
-- A1111 的 API 在 `http://127.0.0.1:7860`；`sd_status` 能看在线状态与模型。
-- 技能目录里有 `wpac`（随 dsh-wpac 插件安装）。
-
-## SD 出图还需要什么（重要）
-
-备份只包含插件，不包含 A1111 与模型：
-
-1. 本机已装 AUTOMATIC1111 1.10.1（`~/stable-diffusion-webui`）和 SD1.5 模型 AWPainting_v1.2；
-2. 没启动时插件会自动 `webui.sh --api ...` 拉起（首次 30–60 秒）；
-3. 8GB M1：默认 512²/8 步约 30 秒；`sd_turbo_status` 的 fast 档约 18 秒。
-
-测评与实测见 `plugins/dsh-sd-bridge-mac/EVALUATION.md`。
+1. 完全退出并重开 DeepSeek Harness；
+2. 插件页：16 个插件的 row 非空、无 `ERR_MODULE_NOT_FOUND`；
+3. `univer_*` 工具可用（fork 生效的标志）；
+4. `dsh-custom-skill` 出现在设置里。
 
 ## 兼容性注意
 
-`dsh-bili-scroll@2.2.0` 声明 `>=0.1.7-rc.1`，但预发布版本比较会被判不兼容；`dsh-plugin-fast@1.0.0` 也已在豁免表里。备份里带了 profile 的 `compatibility.json` 豁免，恢复后可以正常加载。**DSH 升级到新版本后这些豁免会失效**，届时需要重新授权（`dsh plugin allow-version` 或插件管理器里的对应入口），否则 bili-scroll、plugin-fast 会被跳过。
+`settings/compatibility.json` 里目前有三条旧豁免（`dsh-oil-ui@0.4.0`、`dsh-bili-scroll@2.2.0`、`dsh-plugin-fast@1.0.0`，针对 `0.2.1-rc.3`）。DSH 升级后旧豁免会失效，届时需要重新授权（`dsh plugin allow-version` 或插件管理器里的入口），否则对应插件会被跳过。
 
 ## 给 DSH 代理的说明
 
 用户说「安装 GitHub 上的用户备份」时：
 
-1. 仓库 `bigfatdsh/dsh-user-backup`（公开）。本机 `github.com` 不可直连，`api.github.com` 可用；走 API 取 `tarball`（公开仓库无需 token），或用 codeload。
-2. 解包后运行 `node install.mjs`。安装会写 `~/.dsh`，必须用完整文件权限（`danger-full-access` 或在系统终端执行）。
+1. 仓库 `bigfatdsh/dsh-user-backup`（公开）。本机 `github.com` 不可直连，`api.github.com` 可用；走 API 取文件（公开仓库无需 token）。
+2. 解包后运行 `node install.mjs`。安装会写 `~/.dsh`，必须用完整文件权限（在系统终端执行，或 `danger-full-access`）。
 3. 装完必须重启 DSH（profile 只在启动时装载）。
-4. 重启后按上面「怎么确认装好了」核对：25 个插件 + 4 个内置 bundle + compatibility 豁免，缺一项都不算完成。
+4. 重启后按「怎么确认装好了」逐条核对，缺一项都不算完成。
