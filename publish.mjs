@@ -37,6 +37,7 @@ const FILES = [
   'publish.mjs',
   'plugins.tar.gz',
   'patch/plugins.yml',
+  'patch/univer-office.package.json',
   ...readdirSync(join(HERE, 'settings')).map((name) => `settings/${name}`),
 ]
 
