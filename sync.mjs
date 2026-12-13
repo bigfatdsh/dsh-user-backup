@@ -52,6 +52,9 @@ const DRY = process.argv.includes('--dry-run')
 /** 不进备份的路径（依赖、版本库、缓存、系统垃圾、打补丁时的备份）。 */
 // .corpus 是插件的开发语料（原始会话日志，上百 MB），还原用不到，也不该进备份。
 const SKIP = new Set(['node_modules', '.git', '.cache', '.DS_Store', '.turbo', '.corpus', '.dsh-scratch'])
+/** 不进公开备份的 override：本机 provider / 密钥引用，以及对应插件已不在启用集里的死配置。 */
+const PRIVATE_ROWS = new Set(['llm-pi-ai', 'bili-scroll', 'wechat-media'])
+
 const SKIP_PATTERN = /\.(bak|orig|rej|log)$|\.pre-[a-z-]+\.bak$/
 
 /** 这个文件名该不该跳过。 */
@@ -60,38 +63,7 @@ function skipName(name) {
 }
 
 /** 磁盘上有、但之前没进备份的插件（第一次同步时手工登记一次，之后自动跟随版本）。 */
-const EXTRA = [
-  {
-    name: 'dsh-fish',
-    source: 'vendored',
-    purpose: '大肥鱼本体：身份段 / 唤醒与成长账本 / B站 / 桌面与记忆工具（含本地补丁）',
-  },
-  {
-    name: 'dsh-fish-memory',
-    source: 'vendored',
-    purpose: '记忆库：微信-QQ-房间共享、随时间自然遗忘、聊天进她的账本、历史回填',
-  },
-  {
-    name: 'dsh-wpac',
-    source: 'vendored',
-    purpose: 'WPAC agent 预设：W/P/A/C 四要素先补全再交付（姜涛）',
-  },
-  {
-    name: 'dsh-cookie-guard',
-    source: 'vendored',
-    purpose: '清理 DSH 登录 Cookie 累积，修复请求头超过 16KB 后 Web UI 永久打不开',
-  },
-  {
-    name: 'dsh-context',
-    source: 'npm',
-    purpose: '上下文洞察：会话 Context 标签页、/context 命令、上下文与 Fleet 看板',
-  },
-  {
-    name: 'dsh-pet-bibo-voice',
-    source: 'vendored',
-    purpose: 'dsh-pet 附属语音插件：对话/碎碎念/带文字表情本地合成哔哔啵啵声（fish/lumo，自动接管语音设置）',
-  },
-]
+const EXTRA = []
 
 function readJson(file) {
   return JSON.parse(readFileSync(file, 'utf8'))
@@ -162,6 +134,29 @@ function sha256(file) {
   return createHash('sha256').update(readFileSync(file)).digest('hex')
 }
 
+/**
+ * 从 patch 文本里剔除 PRIVATE_ROWS 里的 override 块（按 `- id:` 切块，保留文件头注释）。
+ * @param {string} text 原始 cordis.patch.yml 文本。
+ * @returns {string} 剔除后的文本。
+ */
+function scrubPrivateRows(text) {
+  const lines = text.split('\n')
+  const out = []
+  let dropping = false
+  for (const line of lines) {
+    const match = /^- id:\s*(\S+)/.exec(line)
+    if (match) {
+      dropping = PRIVATE_ROWS.has(match[1])
+      if (dropping) continue
+      out.push(line)
+      continue
+    }
+    if (dropping) continue
+    out.push(line)
+  }
+  return out.join('\n')
+}
+
 function main() {
   const manifest = readJson(MANIFEST)
   const pluginsDir = join(HERE, 'plugins')
@@ -180,8 +175,13 @@ function main() {
     const dir = installedDir(row.name)
     const version = dir === '' ? '' : packageVersion(dir)
     if (version !== '' && version !== row.version) {
-      if (!DRY) row.version = version
-      updated += 1
+      // fork 行：version 记的是 npm 底座版本（还原时按它装），实际实现版本记在 fork.version。
+      if (row.fork) {
+        if (!DRY) row.fork.version = version
+      } else {
+        if (!DRY) row.version = version
+        updated += 1
+      }
     }
     if (row.source !== 'vendored') continue
     if (dir === '') {
@@ -214,12 +214,27 @@ function main() {
   // 2) profile 的 patch 层
   const patchFile = join(PROFILE, 'cordis.patch.yml')
   if (existsSync(patchFile)) {
-    const text = readFileSync(patchFile, 'utf8')
+    const text = scrubPrivateRows(readFileSync(patchFile, 'utf8'))
     if (!DRY) {
       mkdirSync(join(HERE, 'patch'), { recursive: true })
       writeFileSync(join(HERE, 'patch', 'plugins.yml'), text, 'utf8')
     }
     console.log(`  ✓ patch/plugins.yml  ${text.split('\n').length} 行`)
+  }
+
+  // 2b) fork 覆盖清单：从 profile 里实际的 fork 目录导出它的 package.json
+  for (const row of rows.filter((item) => item.fork?.overlay)) {
+    const dir = installedDir(row.name)
+    if (dir === '') {
+      console.log(`  ! ${row.name} 的 fork 覆盖清单源不存在，保留旧副本`)
+      continue
+    }
+    const overlay = join(HERE, row.fork.overlay)
+    if (!DRY) {
+      mkdirSync(dirname(overlay), { recursive: true })
+      cpSync(join(dir, 'package.json'), overlay)
+    }
+    console.log(`  ✓ ${row.fork.overlay}`)
   }
 
   // 3) 设置文件
