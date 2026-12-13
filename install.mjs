@@ -219,6 +219,30 @@ try {
   fail(`安装命令失败（exit ${code}）。上面的 pnpm 输出里有原因；现有 profile 清单已备份，可手工还原。`)
 }
 
+/**
+ * fork 覆盖：npm 底座装好后，用仓库里的覆盖清单替换它的 package.json。
+ * 只改声明（version / engines.dsh / 8 个 peer 区间），包内代码不动；
+ * 底座的生产依赖在 pnpm 装包时已经装好，这里不需要再跑一次 install。
+ */
+function applyForkOverlays() {
+  const applied = []
+  for (const plugin of backup.plugins ?? []) {
+    if (!plugin.fork?.overlay) continue
+    const overlay = join(HERE, plugin.fork.overlay)
+    const dir = join(profileDir, 'node_modules', plugin.name)
+    if (!existsSync(overlay) || !existsSync(dir)) {
+      console.log(`  ! ${plugin.name} 的 fork 覆盖跳过（缺 ${plugin.fork.overlay} 或底座没装好）`)
+      continue
+    }
+    copyFileSync(overlay, join(dir, 'package.json'))
+    applied.push(plugin.name)
+  }
+  return applied
+}
+
+const forksApplied = applyForkOverlays()
+if (forksApplied.length > 0) console.log(`· 已套用 fork 覆盖：${forksApplied.join('、')}`)
+
 const bundlesChanged = ensureBundles()
 console.log(bundlesChanged ? '· 已更新 dsh.profile.bundles' : '· dsh.profile.bundles 已是最新')
 
