@@ -1,10 +1,10 @@
 # 用户备份
 
-DeepSeek Harness 桌面版（desktop profile）**当前启用插件**的可还原快照：**16 个插件（11 个仓库内 + 4 个 npm + 1 个 npm 底座加 fork 覆盖）+ 5 个内置 bundle**。装回这套配置只需一条命令；以后说「安装 GitHub 上的用户备份」，按本文件操作即可。
+DeepSeek Harness 桌面版（desktop profile）**当前启用插件**的可还原快照：**17 个插件（12 个仓库内 + 4 个 npm + 1 个 npm 底座加 fork 覆盖）+ 5 个内置 bundle**。装回这套配置只需一条命令；以后说「安装 GitHub 上的用户备份」，按本文件操作即可。
 
-- 快照时间：2026-12-13 18:44（UTC+8）
-- DSH 版本：0.3.0-rc.1 · macOS arm64 · Node 24.22.3
-- 本版变更：对齐 desktop profile 的 16 个启用插件。`@alanzhao/dsh-memory-lite` 0.4.1→**2.1.0**、`@local/dsh-task-progress` 0.3.1→**0.4.1**、`dsh-context` 0.87.0→**0.94.0**、`dsh-pet` 0.4.9→**0.4.14**、`dsh-univer-office` 0.6.2→**0.7.0-dsh030.1**（清单级 fork）；新增 `dsh-custom-skill` 0.2.1。移除了已停用或已卸载的 `dsh-fish`、`dsh-fish-memory`、`dsh-wechat-media`、`dsh-wechat-media-turbo`、`dsh-yishi-whale`、`dsh-wpac`、`dsh-bili-scroll`、`dsh-sd-bridge-mac`、`dsh-sd-turbo`、`dsh-optimizer`、`dshmarket`。
+- 快照时间：2026-12-15 22:25（UTC+8）
+- DSH 版本：0.3.0-rc.2 · macOS arm64 · Node 24.22.3
+- 本版变更：对齐 desktop profile 的 17 个启用插件。`dsh-session-cost` 1.1.0→**1.4.0**、`dsh-tool-token-optimizer` 1.1.0→**1.7.0**、`dsh-exec-optimizer` 1.1.0→**2.2.0**、`dsh-computer-use-turbo` 1.0.0→**2.0.0**、`@local/dsh-task-progress` 0.4.1→**0.6.1**；新增 `dsh-verify-gate` 2.0.0。`dsh-univer-office` 保持 0.7.0 底座 + `0.7.0-dsh030.1` 清单级 fork。未启用的插件不在本备份内。
 
 ## 包含的插件
 
@@ -13,10 +13,10 @@ DeepSeek Harness 桌面版（desktop profile）**当前启用插件**的可还�
 | 1 | `dsh-whale-widget` | 0.4.2 | npm | DeepSeek 余额/用量小鲸鱼挂件，右下角可点开 |
 | 2 | `dsh-orb` | 0.3.3 | npm | 桌面悬浮球 + Computer Use 预设 + 后台 code_agent |
 | 3 | `dsh-univer-office` | 0.7.0（实现 0.7.0-dsh030.1） | npm + fork | Univer 文档/表格/幻灯片工具与实时预览（本机为清单级 fork：底座 0.7.0 + 覆盖清单，见 patch/univer-office.package.json） |
-| 4 | `dsh-session-cost` | 1.1.0 | 仓库内 | 本轮/本会话花费、缓存命中与峰谷价 |
-| 5 | `dsh-tool-token-optimizer` | 1.1.0 | 仓库内 | 工具结果落盘前压缩（内联预算 2000 字符，溢出落盘可恢复） |
-| 6 | `dsh-exec-optimizer` | 1.1.0 | 仓库内 | 执行优化：并行/重试/截断/按需加载/防复读 |
-| 7 | `dsh-computer-use-turbo` | 1.0.0 | 仓库内 | Computer Use 会话加速：截图去重、压缩策略段 |
+| 4 | `dsh-session-cost` | 1.4.0 | 仓库内 | 本轮/本会话/子代理/后台花费，缓存命中与峰谷价 |
+| 5 | `dsh-tool-token-optimizer` | 1.7.0 | 仓库内 | 工具结果落盘前压缩（内联预算 2000 字符，溢出可恢复），输入栏整会话省量浮层 |
+| 6 | `dsh-exec-optimizer` | 2.2.0 | 仓库内 | 执行优化：并行调用、失败重放、JSON 无损压缩与统计持久化 |
+| 7 | `dsh-computer-use-turbo` | 2.0.0 | 仓库内 | Computer Use 会话加速：截图去重、压缩策略段 |
 | 8 | `dsh-univer-turbo` | 1.2.2 | 仓库内 | Univer 调用提速降耗：单门面工具 + 结果压缩 + 批量 |
 | 9 | `dsh-plugin-fast` | 1.0.0 | 仓库内 | 装插件的快车道：一次调用完成安装、登记与体检 |
 | 10 | `@alanzhao/dsh-memory-lite` | 2.1.0 | 仓库内 | 轻量记忆：Markdown 文件记忆 + 目录索引（按 peer 隔离） |
@@ -24,14 +24,15 @@ DeepSeek Harness 桌面版（desktop profile）**当前启用插件**的可还�
 | 12 | `dsh-cookie-guard` | 1.0.0 | 仓库内 | 清理 DSH 登录 Cookie 累积，修复请求头超过 16KB 后 Web UI 永久打不开 |
 | 13 | `dsh-context` | 0.94.0 | npm | 上下文洞察：会话 Context 标签页、/context 命令、上下文与 Fleet 看板 |
 | 14 | `dsh-pet-bibo-voice` | 0.1.1 | 仓库内 | dsh-pet 附属语音插件：对话/碎碎念/带文字表情本地合成哔哔啵啵声 |
-| 15 | `@local/dsh-task-progress` | 0.4.1 | 仓库内 | 输入框上方的单次请求完成度进度条 |
+| 15 | `@local/dsh-task-progress` | 0.6.1 | 仓库内 | 输入框上方的任务耗时预测：预计总时长/剩余/80% 区间，含 Host 投影 |
 | 16 | `dsh-custom-skill` | 0.2.1 | 仓库内 | 自定义 Skill：设置里写规矩，按模型/深度/工作区/预设/关键词限定生效范围 |
+| 17 | `dsh-verify-gate` | 2.0.0 | 仓库内 | 自动验收门禁：模型改完代码准备收工时自动跑项目验收检查，失败回喂诊断继续修，通过才放行 |
 
-npm 的四个包按**精确版本**从 registry 安装；其余 11 个在 `plugins.tar.gz` 里，解包后以 `link:` 方式装进 profile。
+npm 的四个包按**精确版本**从 registry 安装；其余 12 个在 `plugins.tar.gz` 里，解包后以 `link:` 方式装进 profile。
 
 ## fork：dsh-univer-office
 
-本机跑的不是原版 0.7.0，而是一个**清单级 fork**：上游 0.7.0 的 8 个 peer 区间只写到 `^0.2.2-rc.1`，在 DSH 0.3.0-rc.1 上会被判 `incompatible-version`，14 个 `univer_*` 工具和预览面板全都不加载。
+本机跑的不是原版 0.7.0，而是一个**清单级 fork**：上游 0.7.0 的 8 个 peer 区间只写到 `^0.2.2-rc.1`，在 DSH 0.3.0-rc.2 上会被判 `incompatible-version`，14 个 `univer_*` 工具和预览面板全都不加载。
 
 - 底座：`dsh-univer-office@0.7.0`（npm，安装器先装它，生产依赖随之装好）
 - 覆盖清单：`patch/univer-office.package.json`，安装器装完底座后把它覆盖到 `node_modules/dsh-univer-office/package.json`
@@ -81,14 +82,14 @@ node install.mjs --no-settings  # 不恢复插件设置快照
 
 ### 没有包含什么
 
-- A1111 / SD 模型、微信桥、B 站、SD 等**未启用**的插件——本备份只收当前启用的 16 个；
+- A1111 / SD 模型、微信桥、B 站、SD 等**未启用**的插件——本备份只收当前启用的 17 个；
 - provider 路由与密钥（`llm-pi-ai`、`bailian` 等）不在备份里，它们属于机器本地配置；`patch/plugins.yml` 只带插件选项行；
 - `node_modules`：仓库内插件以 `link:` 装，依赖由 pnpm 现场解析。
 
 ### 怎么确认装好了
 
 1. 完全退出并重开 DeepSeek Harness；
-2. 插件页：16 个插件的 row 非空、无 `ERR_MODULE_NOT_FOUND`；
+2. 插件页：17 个插件的 row 非空、无 `ERR_MODULE_NOT_FOUND`；
 3. `univer_*` 工具可用（fork 生效的标志）；
 4. `dsh-custom-skill` 出现在设置里。
 
