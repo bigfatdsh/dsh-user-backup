@@ -56,18 +56,17 @@
   config:
     parallelDefault: true
     retryDefault: true
-    resultCapDefault: false
     jsonCompactDefault: true
-    cacheSafeDefault: true
-    repeatGuardDefault: true
-    lazyToolsDefault: false
-    autoCompactDefault: false
-    resultCapChars: 8192
-    autoCompactTokens: 300000
-    repeatStopAfter: 4
-    lazyCore: ""
     persist: true
+    persistStats: true
     log: false
+
+# 2.0.0 起 exec-optimizer 不再自己调 compactNow（agent/pre-step 时必然失败）；
+# 提前压缩改用宿主自带的 compaction-basic，在 30% 上下文处触发。
+- id: compaction-basic
+  name: "@deepseek-ai/dsh-compaction-basic"
+  config:
+    thresholdRatio: 0.3
 
 - id: memory-lite
   name: "@alanzhao/dsh-memory-lite"
@@ -94,6 +93,7 @@
       - retry_tool
       - load_tools
     logSavings: false
+    persistStats: true
     recovery: spill
     recoveryTtlHours: 168
     recoveryMaxMB: 512
