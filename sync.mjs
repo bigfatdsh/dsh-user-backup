@@ -8,7 +8,7 @@
  *
  *   1. 按 BACKUP.json 里 source=vendored 的条目，从 ~/.dsh/profiles/desktop/node_modules
  *      复制当前实现（跟随 link:，所以拿到的是工作区里真实的、带本地补丁的版本）；
- *   2. 新插件在 EXTRA 里登记一次就会出现在备份里（现在是大肥鱼的两件：dsh-fish / dsh-fish-memory）；
+ *   2. 新插件在 EXTRA 里登记一次就会出现在备份里（当前登记：dsh-verify-gate）；
  *   3. 刷新 patch/plugins.yml（profile 的 patch 层）与 settings/*.json；
  *   4. 重打 plugins.tar.gz，回填 sha256 与文件数；
  *   5. 更新 BACKUP.json 的时间、node 版本、bundles 与各插件版本。
@@ -63,7 +63,13 @@ function skipName(name) {
 }
 
 /** 磁盘上有、但之前没进备份的插件（第一次同步时手工登记一次，之后自动跟随版本）。 */
-const EXTRA = []
+const EXTRA = [
+  {
+    name: 'dsh-verify-gate',
+    source: 'vendored',
+    purpose: '自动验收门禁：模型改完代码准备收工时自动跑项目验收检查，失败回喂诊断继续修，通过才放行',
+  },
+]
 
 function readJson(file) {
   return JSON.parse(readFileSync(file, 'utf8'))
