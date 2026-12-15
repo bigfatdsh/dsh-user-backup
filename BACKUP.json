@@ -4,7 +4,7 @@
   "createdAt": "2026-10-25T05:11:40Z",
   "snapshotOf": "DSH desktop profile",
   "dsh": {
-    "appVersion": "0.3.0-rc.1",
+    "appVersion": "0.3.0-rc.2",
     "profile": "desktop",
     "platform": "darwin-arm64",
     "node": "v24.22.3"
@@ -32,7 +32,8 @@
     "dsh-univer-office",
     "@local/dsh-task-progress",
     "dsh-custom-skill",
-    "dsh-orb"
+    "dsh-orb",
+    "dsh-verify-gate"
   ],
   "plugins": [
     {
@@ -60,28 +61,28 @@
     },
     {
       "name": "dsh-session-cost",
-      "version": "1.1.0",
+      "version": "1.4.0",
       "source": "vendored",
-      "purpose": "本轮/本会话花费、缓存命中与峰谷价",
+      "purpose": "本轮/本会话/子代理/后台花费，缓存命中与峰谷价",
       "dir": "plugins/dsh-session-cost"
     },
     {
       "name": "dsh-tool-token-optimizer",
-      "version": "1.1.0",
+      "version": "1.7.0",
       "source": "vendored",
-      "purpose": "工具结果落盘前压缩（内联预算 2000 字符，溢出落盘可恢复）",
+      "purpose": "工具结果落盘前压缩（内联预算 2000 字符，溢出可恢复），输入栏整会话省量浮层",
       "dir": "plugins/dsh-tool-token-optimizer"
     },
     {
       "name": "dsh-exec-optimizer",
-      "version": "1.1.0",
+      "version": "2.2.0",
       "source": "vendored",
-      "purpose": "执行优化：并行/重试/截断/按需加载/防复读",
+      "purpose": "执行优化：并行调用、失败重放、JSON 无损压缩与统计持久化",
       "dir": "plugins/dsh-exec-optimizer"
     },
     {
       "name": "dsh-computer-use-turbo",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "source": "vendored",
       "purpose": "Computer Use 会话加速：截图去重、压缩策略段",
       "dir": "plugins/dsh-computer-use-turbo"
@@ -135,9 +136,9 @@
     },
     {
       "name": "@local/dsh-task-progress",
-      "version": "0.4.1",
+      "version": "0.6.1",
       "source": "vendored",
-      "purpose": "输入框上方的单次请求完成度进度条",
+      "purpose": "输入框上方的任务耗时预测：预计总时长/剩余/80% 区间，含 Host 投影",
       "dir": "plugins/dsh-task-progress"
     },
     {
@@ -146,6 +147,13 @@
       "source": "vendored",
       "purpose": "自定义 Skill：设置里写规矩，按模型/深度/工作区/预设/关键词限定生效范围",
       "dir": "plugins/dsh-custom-skill"
+    },
+    {
+      "name": "dsh-verify-gate",
+      "source": "vendored",
+      "purpose": "自动验收门禁：模型改完代码准备收工时自动跑项目验收检查，失败回喂诊断继续修，通过才放行",
+      "version": "2.0.0",
+      "dir": "plugins/dsh-verify-gate"
     }
   ],
   "settings": [
@@ -177,9 +185,9 @@
   },
   "payload": {
     "archive": "plugins.tar.gz",
-    "sha256": "9fdb96c98468dcb61062d72b331a769038bd61a416951c951243cee4e01b9549",
-    "files": 285
+    "sha256": "702614a605a84837358de2d3fa080f10598fea3b5068b90aab6f85c43aee2c81",
+    "files": 371
   },
-  "updatedAt": "2026-12-13T10:45:08Z",
+  "updatedAt": "2026-12-15T14:25:21Z",
   "updateNote": "2026-12-13 18:5x 同步：对齐当前 desktop profile 的 16 个启用插件（11 vendored + 4 npm + univer-office fork）；DSH 0.3.0-rc.1；memory-lite 0.4.1→2.1.0、task-progress 0.3.1→0.4.1、context 0.87.0→0.94.0、pet 0.4.9→0.4.14、univer-office 0.6.2→0.7.0-dsh030.1（fork）、新增 dsh-custom-skill 0.2.1；移除已不启用/已卸载的 dsh-fish、dsh-fish-memory、dsh-wechat-media、dsh-wechat-media-turbo、dsh-yishi-whale、dsh-wpac、dsh-bili-scroll、dsh-sd-bridge-mac、dsh-sd-turbo、dsh-optimizer、dshmarket"
 }
